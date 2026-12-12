@@ -1,0 +1,180 @@
+{
+ "sheets": [
+  {
+   "name": "Retiros 2026",
+   "col_widths": [
+    14,
+    30,
+    26,
+    70
+   ],
+   "rows": [
+    [
+     "Fecha de retiro",
+     "Nombre",
+     "Cargo",
+     "Modalidad de terminación"
+    ],
+    [
+     "2026-04-17",
+     "Ramiro Silva Jaimes",
+     "Operario de telar",
+     "Despido sin justa causa"
+    ],
+    [
+     "2026-05-29",
+     "Gloria Pérez Ochoa",
+     "Operaria de acabados",
+     "Despido sin justa causa"
+    ],
+    [
+     "2026-06-20",
+     "Rubén Ardila Mesa",
+     "Operario de telar",
+     "Despido sin justa causa (con pago de indemnización)"
+    ],
+    [
+     "2026-06-30",
+     "Claudia Torres Gélvez",
+     "Operaria de acabados",
+     "Despido sin justa causa (con pago de indemnización)"
+    ],
+    [
+     "2026-07-08",
+     "Mauricio León Sandoval",
+     "Mecánico de telares",
+     "Despido sin justa causa (con pago de indemnización)"
+    ],
+    [
+     "2026-07-15",
+     "Yesenia Plata Rueda",
+     "Auxiliar de bodega",
+     "Despido sin justa causa (con pago de indemnización)"
+    ],
+    [
+     "2026-07-24",
+     "Camila Reyes Suárez",
+     "Diseñadora textil",
+     "Renuncia voluntaria"
+    ],
+    [
+     "2026-07-31",
+     "Fabián Ortiz Navas",
+     "Operario de urdido",
+     "Despido sin justa causa (con pago de indemnización)"
+    ],
+    [
+     "2026-08-10",
+     "Esteban Mora Lizarazo",
+     "Operario de telar",
+     "Terminación por vencimiento del término fijo pactado"
+    ],
+    [
+     "2026-08-14",
+     "Nelson Ruiz Cárdenas",
+     "Operario de telar",
+     "Despido sin justa causa (con pago de indemnización)"
+    ],
+    [
+     "2026-08-28",
+     "Marcela Díaz Peña",
+     "Auxiliar contable",
+     "Despido sin justa causa (con pago de indemnización)"
+    ],
+    [
+     "2026-08-31",
+     "Natalia Cruz Bohórquez",
+     "Auxiliar administrativa",
+     "Terminación por vencimiento del término fijo pactado"
+    ],
+    [
+     "2026-09-04",
+     "Iván Gómez Serrano",
+     "Operario de tintorería",
+     "Despido sin justa causa (con pago de indemnización)"
+    ],
+    [
+     "2026-09-11",
+     "William Pabón Duarte",
+     "Vigilante",
+     "Despido con justa causa (art. 62 CST, numeral 6, previo procedimiento disciplinario)"
+    ],
+    [
+     "2026-09-18",
+     "Sandra Vargas Ríos",
+     "Operaria de acabados",
+     "Despido sin justa causa (con pago de indemnización)"
+    ],
+    [
+     "2026-09-30",
+     "Óscar Medina Pinzón",
+     "Operario de telar",
+     "Despido sin justa causa (con pago de indemnización)"
+    ],
+    [
+     "2026-10-09",
+     "Liliana Rojas Báez",
+     "Auxiliar de calidad",
+     "Despido sin justa causa (con pago de indemnización)"
+    ],
+    [
+     "2026-10-15",
+     "Adriana Galvis Moreno",
+     "Analista de nómina",
+     "Renuncia voluntaria"
+    ],
+    [
+     "2026-10-23",
+     "Germán Castro Luna",
+     "Operario de urdido",
+     "Despido sin justa causa (con pago de indemnización)"
+    ],
+    [
+     "2026-11-06",
+     "Paula Herrera Mantilla",
+     "Operaria de acabados",
+     "Despido sin justa causa (con pago de indemnización)"
+    ],
+    [
+     "2026-11-13",
+     "Felipe Arenas Quintero",
+     "Operario de tintorería",
+     "Renuncia voluntaria"
+    ],
+    [
+     "2026-11-20",
+     "Diego Salazar Prieto",
+     "Operario de telar",
+     "Despido sin justa causa (con pago de indemnización)"
+    ],
+    [
+     "2026-11-27",
+     "Tatiana Mejía Arenas",
+     "Auxiliar de despachos",
+     "Despido sin justa causa (con pago de indemnización)"
+    ]
+   ]
+  },
+  {
+   "name": "Planta",
+   "col_widths": [
+    60,
+    18
+   ],
+   "rows": [
+    [
+     "Concepto",
+     "Número"
+    ],
+    [
+     "Trabajadores vinculados con contrato de trabajo a 30-nov-2026 (incluye a las siete personas de la lista)",
+     140
+    ],
+    [
+     "Aprendices SENA con contrato de aprendizaje a 30-nov-2026 (no incluidos en la cifra anterior)",
+     9
+    ]
+   ]
+  }
+ ]
+}

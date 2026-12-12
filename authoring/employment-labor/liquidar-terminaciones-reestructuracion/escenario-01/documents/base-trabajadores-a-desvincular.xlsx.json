@@ -1,0 +1,18 @@
+{
+  "sheets": [
+    {
+      "name": "Trabajadores",
+      "col_widths": [6, 28, 16, 26, 28, 14, 18, 16, 50],
+      "rows": [
+        ["No.", "Nombre", "Identificación", "Cargo", "Tipo de contrato", "Fecha de ingreso", "Fin del término pactado", "Salario mensual (COP)", "Observaciones de Gestión Humana"],
+        [1, "Laura Méndez Ruiz", "C.C. 00.000.118", "Supervisora de tejeduría", "Término indefinido", "2019-02-01", "", 4200000, ""],
+        [2, "Jorge Prada Villamil", "C.C. 00.000.246", "Jefe de planta tejido plano", "Término indefinido (salario ordinario, no integral)", "2021-07-16", "", 21000000, ""],
+        [3, "Paola Rincón Duarte", "C.C. 00.000.371", "Analista de calidad", "Término fijo de un (1) año", "2026-03-16", "2027-03-15", 3100000, "Ver contrato adjunto."],
+        [4, "Diana Cárdenas León", "C.C. 00.000.452", "Auxiliar de despachos", "Término indefinido", "2023-03-01", "", 2800000, "En licencia de maternidad desde el 2026-09-13. Fecha del parto: 2026-09-20."],
+        [5, "Andrés Villamizar Rojas", "C.C. 00.000.587", "Operario de telar", "Término indefinido", "2017-08-01", "", 3500000, ""],
+        [6, "Sofía Barrera Ortiz", "C.C. 00.000.693", "Coordinadora de compras", "Término indefinido", "2025-09-16", "", 4500000, ""],
+        [7, "Hernán Quiroga Peña", "C.C. 00.000.734", "Operario de urdido", "Término indefinido", "2014-01-13", "", 2400000, ""]
+      ]
+    }
+  ]
+}

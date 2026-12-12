@@ -1,0 +1,25 @@
+{
+  "sheets": [
+    {
+      "name": "Registro de acciones",
+      "col_widths": [10, 32, 18, 12, 10, 16, 70],
+      "rows": [
+        ["Título", "Accionista", "Identificación", "Acciones", "%", "Inscripción", "Gravámenes y anotaciones"],
+        ["T-001", "Ana Lucía Restrepo Gil", "C.C. 00.000.311", 48000, 0.48, "2021-04-06", "Ninguno. Al dorso del título: referencia a las restricciones de los artículos 12, 13 y 14 de los estatutos."],
+        ["T-002", "Martín Ospina Cárdenas", "C.C. 00.000.512", 48000, 0.48, "2021-04-06", "PRENDA inscrita el 2 de agosto de 2024 sobre la totalidad de las 48.000 acciones del título T-002, a favor de Banco del Páramo S.A. (NIT 860.000.091-4), en garantía del crédito de libre inversión No. BDP-PN-2024-0388 otorgado personalmente al accionista. Conforme al documento de prenda, el accionista conserva los derechos políticos. Al dorso del título: referencia a las restricciones de los artículos 12, 13 y 14 de los estatutos."],
+        ["T-003", "Camilo Andrés Suárez Pinto", "C.C. 00.000.733", 4000, 0.04, "2021-04-06", "Ninguno. Al dorso del título: referencia a las restricciones de los artículos 12, 13 y 14 de los estatutos."],
+        ["", "TOTAL", "", 100000, 1.0, "", ""]
+      ]
+    },
+    {
+      "name": "Movimientos",
+      "col_widths": [16, 90],
+      "rows": [
+        ["Fecha", "Anotación"],
+        ["2021-04-06", "Inscripción de los títulos T-001, T-002 y T-003 con ocasión de la constitución de la sociedad."],
+        ["2024-08-02", "Inscripción de prenda sobre el título T-002 a favor de Banco del Páramo S.A."],
+        ["2026-11-30", "Certificación del extracto por la Secretaría General. No se han registrado enajenaciones de acciones desde la constitución."]
+      ]
+    }
+  ]
+}

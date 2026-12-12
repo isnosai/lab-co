@@ -1,0 +1,42 @@
+# Real organizations that must never appear as parties, counterparties, advisers
+# or signatories in LAB-CO documents. Public authorities (SIC, DIAN, Supersociedades,
+# Ministerio del Trabajo, courts) are allowed: they are the law, not parties.
+# Matching is case-insensitive and on word boundaries. Reviewers: extend this list
+# whenever a near-collision with a real name is found (see docs/review-protocol.es.md).
+#
+# Banks and financial groups
+Bancolombia
+Davivienda
+Banco de Bogotá
+Banco de Occidente
+BBVA Colombia
+Grupo Aval
+Grupo Sura
+Itaú Colombia
+Scotiabank Colpatria
+# Large corporates
+Ecopetrol
+Grupo Argos
+Cementos Argos
+Grupo Nutresa
+Avianca
+Rappi
+Almacenes Éxito
+Postobón
+Bavaria
+Empresas Públicas de Medellín
+Servientrega
+Coordinadora Mercantil
+Interrapidísimo
+# Law firms
+Brigard Urrutia
+Philippi Prietocarrizosa
+Gómez-Pinzón
+Posse Herrera Ruiz
+Lloreda Camacho
+Baker McKenzie
+Holland & Knight
+DLA Piper
+Cuatrecasas
+Garrigues
+Dentons

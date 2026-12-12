@@ -1,0 +1,102 @@
+{
+  "sheets": [
+    {
+      "name": "Estados financieros",
+      "col_widths": [
+        44,
+        26,
+        26,
+        46
+      ],
+      "rows": [
+        [
+          "Sociedad",
+          "Ingresos operacionales 2025 (COP millones)",
+          "Activos totales a 31-dic-2025 (COP millones)",
+          "Actividad principal"
+        ],
+        [
+          "Logística Altiplano Andino S.A.S. (objetivo)",
+          46870,
+          38200,
+          "Almacenamiento y operación logística (CIIU 5210)"
+        ],
+        [
+          "Carga Rápida del Llano S.A.S. (portafolio del Fondo Cordillera I)",
+          131400,
+          97600,
+          "Transporte de carga por carretera (CIIU 4923); incluye CRL Tech (licenciamiento de RutaWMS)"
+        ],
+        [
+          "Inversiones Frailejón S.A.S. (vehículo comprador)",
+          0,
+          12,
+          "Sociedad de inversión, constituida en octubre de 2026"
+        ],
+        [
+          "Fuente: estados financieros 2025 aprobados por las asambleas respectivas. Cifras sin consolidar.",
+          "",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "name": "Estudio de mercado",
+      "col_widths": [
+        60,
+        70
+      ],
+      "rows": [
+        [
+          "Elemento",
+          "Valor"
+        ],
+        [
+          "Fuente",
+          "Analítica Sabana Consultores, estudio de mercado de octubre de 2026, preparado para Cordillera Capital Partners."
+        ],
+        [
+          "Mercado relevante propuesto",
+          "Servicios de logística integrada (almacenamiento, operación logística y transporte terrestre de carga) para clientes corporativos en Bogotá D.C. y los municipios de la Sabana de Bogotá."
+        ],
+        [
+          "Participación 2025 (por ingresos) — Logística Altiplano Andino S.A.S.",
+          0.061
+        ],
+        [
+          "Participación 2025 (por ingresos) — Carga Rápida del Llano S.A.S.",
+          0.078
+        ],
+        [
+          "Participación conjunta de las intervinientes",
+          0.139
+        ],
+        [
+          "Participación 2025 — Competidor A",
+          0.112
+        ],
+        [
+          "Participación 2025 — Competidor B",
+          0.094
+        ],
+        [
+          "Participación 2025 — Competidor C",
+          0.071
+        ],
+        [
+          "Participación 2025 — Otros (más de 60 participantes, ninguno superior al 4%)",
+          0.584
+        ],
+        [
+          "Nota del consultor",
+          "Bajo definiciones alternativas razonables del mercado (solo almacenamiento; solo transporte de carga en la región), la participación conjunta se mantiene entre 9% y 16%."
+        ],
+        [
+          "Nota del consultor",
+          "Las intervinientes no se encuentran hoy en situación de grupo empresarial ni de subordinación entre sí."
+        ]
+      ]
+    }
+  ]
+}

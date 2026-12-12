@@ -7,7 +7,7 @@ authors:
   - name: "Isnos AI"
   - name: "LAB-CO contributors"
 license: MIT
-repository-code: "https://github.com/isnos-ai/lab-co"
+repository-code: "https://github.com/isnosai/lab-co"
 keywords: [legal AI, benchmark, agents, Colombia, Spanish, evaluation]
 references:
   - type: software

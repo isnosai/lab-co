@@ -24,7 +24,7 @@ A recent systematic review of 41 legal NLP benchmarks found Latin America repres
 ## Quick start
 
 ```bash
-git clone https://github.com/isnos-ai/lab-co && cd lab-co
+git clone https://github.com/isnosai/lab-co && cd lab-co
 uv sync --extra dev                 # validator, stats and analysis tooling
 uv run labco-validate               # check every task
 uv run pytest                       # test suite

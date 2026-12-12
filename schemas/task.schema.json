@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/isnos-ai/lab-co/schemas/task.schema.json",
+  "$id": "https://github.com/isnosai/lab-co/schemas/task.schema.json",
   "title": "LAB-CO task.json (LAB-compatible, stricter)",
   "description": "Mirrors the task format consumed by Harvey's lab-core (v1.4.0). No extra top-level keys are allowed, so every LAB-CO task runs unmodified on lab-core. Colombian metadata lives in the sidecar metadata.co.json, which lab-core never mounts into the agent sandbox.",
   "type": "object",

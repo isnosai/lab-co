@@ -8,8 +8,10 @@ agent-facing files into tasks/<task-id>/documents/:
     *.xlsx.json   -> .xlsx  (openpyxl; {"sheets": [{"name", "rows", "col_widths"?}]})
     *.eml, *.txt  -> copied verbatim
 
-Builds are byte-reproducible (fixed zip timestamps and document properties),
-so CI can rebuild and fail if a committed document drifts from its source:
+Builds are byte-reproducible (fixed zip timestamps, document properties and
+entry order; entries are stored uncompressed so the bytes do not depend on the
+zlib build of the Python running the builder), so CI can rebuild and fail if a
+committed document drifts from its source:
 
     labco-build-docs            # build all
     labco-build-docs --check    # rebuild into a temp dir and compare hashes
@@ -45,6 +47,11 @@ def _normalize_zip(path: Path) -> None:
 
     Also pins the created/modified stamps in docProps/core.xml, which some
     writers (openpyxl) set to the save time regardless of the properties given.
+
+    Entries are written with ZIP_STORED (no compression). Deflate output differs
+    between zlib builds (system zlib, zlib-ng, the zlib bundled with
+    uv-managed Pythons), which made identical content hash differently on
+    different machines. Stored entries depend only on the content.
     """
     with zipfile.ZipFile(path) as z:
         entries = [(i.filename, z.read(i.filename)) for i in z.infolist()]
@@ -53,10 +60,10 @@ def _normalize_zip(path: Path) -> None:
     ct = [e for e in entries if e[0] == "[Content_Types].xml"]
     rest = sorted((e for e in entries if e[0] != "[Content_Types].xml"), key=lambda e: e[0])
     tmp = path.with_suffix(path.suffix + ".tmp")
-    with zipfile.ZipFile(tmp, "w", compression=zipfile.ZIP_DEFLATED) as z:
+    with zipfile.ZipFile(tmp, "w", compression=zipfile.ZIP_STORED) as z:
         for name, data in ct + rest:
             zi = zipfile.ZipInfo(name, date_time=FIXED_ZIP_TIME)
-            zi.compress_type = zipfile.ZIP_DEFLATED
+            zi.compress_type = zipfile.ZIP_STORED
             zi.external_attr = 0o644 << 16
             z.writestr(zi, data)
     tmp.replace(path)

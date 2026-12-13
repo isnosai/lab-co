@@ -7,6 +7,7 @@
 - [ ] Código / tooling
 
 ## Lista de verificación
+- [ ] La rama sale de `develop` y el PR va contra `develop` (o es `release/*`/`hotfix/*` contra `main`)
 - [ ] `uv run labco-build-docs` y `uv run labco-validate` sin errores
 - [ ] `uv run pytest` pasa
 - [ ] Nada de material real de clientes, identificaciones reales ni tareas de holdout

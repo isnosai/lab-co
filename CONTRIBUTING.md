@@ -16,6 +16,21 @@
 - Any change that can move scores (validator gates excepted) needs an entry in `CHANGELOG.md` under harness, grading, dataset or adapter.
 - Add tests: every new rigor gate needs a negative test in `tests/test_validator_gates.py`.
 
+## Branches and releases / Ramas y versiones (gitflow)
+
+| Branch | Purpose | Merges into |
+|---|---|---|
+| `main` | Released versions only; every commit on it is a tagged release (`vX.Y.Z`) | — |
+| `develop` | Integration branch; default branch of the repository | `release/*` |
+| `feature/<name>` | One change (task, fix, tooling), branched from `develop` | `develop`, by pull request |
+| `release/X.Y.Z` | Freeze for a release: version bump, `CHANGELOG.md` section dated, docs | `main` (tagged `vX.Y.Z`) and back into `develop` |
+| `hotfix/X.Y.Z` | Urgent fix to a release, branched from `main` | `main` (tagged) and `develop` |
+
+- Never commit directly to `main` or `develop`; open a pull request. CI must be green.
+- Versioning: **MAJOR** for a task-format or methodology break; **MINOR** for new tasks, new gates or any score-impacting change (a `CHANGELOG.md` entry under harness, grading, dataset or adapter); **PATCH** for fixes that cannot move scores.
+- `CHANGELOG.md` keeps an `Unreleased` section; the release branch renames it to the version and date.
+- Lawyer reviews of a task go in a `feature/` pull request like any other change.
+
 ## Credit / Créditos
 
 Contributors are listed in `CONTRIBUTORS.md` with their consent. In `metadata.co.json`, reviewers appear under a stable handle.

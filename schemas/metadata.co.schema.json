@@ -50,13 +50,17 @@
     "reviews": {
       "type": "array",
       "items": {
-        "type": "object", "required": ["reviewer", "date", "decision"], "additionalProperties": false,
+        "type": "object", "required": ["reviewer", "reviewer_role", "date", "decision"], "additionalProperties": false,
         "properties": {
           "reviewer": { "type": "string" },
           "reviewer_role": { "enum": ["lawyer", "law_student", "engineer"] },
           "date": { "type": "string", "format": "date" },
           "decision": { "enum": ["approve", "request_changes", "reject"] },
           "criteria_flagged": { "type": "array", "items": { "type": "string", "pattern": "^C-[0-9]{3}$" } },
+          "overrules": {
+            "type": "array", "items": { "type": "string", "minLength": 1 },
+            "description": "Reviewers whose objection this approval overrules as the third lawyer (protocolo §5). Requires a reason in notes."
+          },
           "notes": { "type": "string" }
         }
       }

@@ -8,3 +8,9 @@ dist/
 *.egg-info/
 # Holdout tasks must never be committed here
 holdout/
+# Blind-grading keys map tokens to models: never commit or share them
+*.key.csv
+
+# Claude Code local state (reviewer worktrees, local settings)
+.claude/worktrees/
+.claude/settings.local.json

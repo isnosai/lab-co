@@ -29,6 +29,10 @@ def make_run(root: Path, task: str, config: str, ts: str, verdicts_by_judge: dic
     """Write a fake lab-core run directory. verdicts_by_judge = {judge: {cid: 'pass'|'fail'}}."""
     run = root / task / config / ts
     (run / "output").mkdir(parents=True)
+    (run / "workspace").mkdir()
+    # what lab-core's harness writes: config.json at start, metrics.json at the end
+    (run / "config.json").write_text(json.dumps({"task": task, "model": config, "run_id": f"{task}/{config}/{ts}"}))
+    (run / "metrics.json").write_text(json.dumps(metrics or {}))
     per_judge = {}
     for judge, vs in verdicts_by_judge.items():
         n = len(vs)
@@ -42,6 +46,4 @@ def make_run(root: Path, task: str, config: str, ts: str, verdicts_by_judge: dic
     else:
         dual = sum(1.0 if s["all_pass"] else 0.0 for s in per_judge.values()) / len(per_judge)
         (run / "scores_dual.json").write_text(json.dumps({"per_judge": per_judge, "dual_all_pass_rate": dual, "all_pass": dual == 1.0}))
-    if metrics:
-        (run / "metrics.json").write_text(json.dumps(metrics))
     return run

@@ -21,7 +21,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from . import TASKS_DIR
-from .results import load_results
+from .results import describe_incomplete, scan_results
 
 LEVERS = {
     "hecho": "Record coverage: read every document, build a fact table (party, clause, number, date) before drafting.",
@@ -41,7 +41,9 @@ def _load_meta(task: str, tasks_dir: Path) -> dict:
 
 
 def analyse(results: Path, config: str | None, tasks_dir: Path = TASKS_DIR) -> dict:
-    runs = [r for r in load_results(results) if config is None or r.config == config]
+    all_runs, all_incomplete = scan_results(results)
+    runs = [r for r in all_runs if config is None or r.config == config]
+    incomplete = [i for i in all_incomplete if config is None or i.config == config]
     by_cat, by_basis, by_sev = Counter(), Counter(), Counter()
     tot_cat, tot_basis, tot_sev = Counter(), Counter(), Counter()
     per_crit = defaultdict(lambda: {"fail": 0, "contested": 0, "n": 0, "why": []})
@@ -78,6 +80,7 @@ def analyse(results: Path, config: str | None, tasks_dir: Path = TASKS_DIR) -> d
     rate = lambda f, t: {k: (f[k] / t[k], t[k]) for k in sorted(t)}  # noqa: E731
     return {
         "n_runs": len(runs),
+        "incomplete": incomplete,
         "fail_rate_by_category": rate(by_cat, tot_cat),
         "fail_rate_by_basis": rate(by_basis, tot_basis),
         "fail_rate_by_issue_severity": rate(by_sev, tot_sev),
@@ -90,7 +93,10 @@ def analyse(results: Path, config: str | None, tasks_dir: Path = TASKS_DIR) -> d
 
 def to_markdown(a: dict, config: str | None) -> str:
     out = [f"# LAB-CO failure report{f' — {config}' if config else ''}", "",
-           f"Runs analysed: {a['n_runs']}", "", "## Failure rate by criterion category", "",
+           f"Runs analysed: {a['n_runs']}", ""]
+    if a.get("incomplete"):
+        out += ["> " + describe_incomplete(a["incomplete"]).replace("\n", "\n> "), ""]
+    out += ["## Failure rate by criterion category", "",
            "| Category | Fail rate | Criterion-runs | Lever |", "|---|---|---|---|"]
     for cat, (r, n) in sorted(a["fail_rate_by_category"].items(), key=lambda x: -x[1][0]):
         out.append(f"| {cat} | {r:.0%} | {n} | {LEVERS.get(cat, '')} |")

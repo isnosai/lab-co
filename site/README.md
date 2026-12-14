@@ -33,4 +33,14 @@ Brand check (from the isnosai.com repo): `CARPETA=../lab-co/site bash .claude/sk
 
 ## Deploy
 
-Like every isnos ai site, it is deployed only with the vps-infra tools on the Mac mini (D-0012), never with a raw rsync. A new subdomain also needs a DNS record and a certificate. The GitHub links on the page work only once this repository is public.
+Live at https://labco.isnosai.com/. Like every isnos ai site, it is deployed only with the vps-infra tools on the Mac mini (D-0012), never with a raw rsync:
+
+```bash
+# on the Mac mini
+cd ~/Documents/personal/isnos/sitios/labco.isnosai.com && git pull
+cd ~/Documents/personal/projects/vps-infra
+tools/deploy-site.sh labco.isnosai.com ~/Documents/personal/isnos/sitios/labco.isnosai.com/site        # preview
+tools/deploy-site.sh labco.isnosai.com ~/Documents/personal/isnos/sitios/labco.isnosai.com/site --yes  # deploy
+```
+
+`*.md` files and everything in `.deployignore` (`charts.py`) are never published.

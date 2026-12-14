@@ -27,6 +27,7 @@
 | `hotfix/X.Y.Z` | Urgent fix to a release, branched from `main` | `main` (tagged) and `develop` |
 
 - Never commit directly to `main` or `develop`; open a pull request. CI must be green.
+- GitHub enforces this on `main` and `develop` (branch protection, administrators included): changes arrive only by pull request, the `validate` and `lab-core-compat` checks must pass on an up-to-date branch, review conversations must be resolved, and force pushes and branch deletion are blocked. / GitHub lo exige en `main` y `develop`: solo por pull request, con los checks en verde y sin force push.
 - Versioning: **MAJOR** for a task-format or methodology break; **MINOR** for new tasks, new gates or any score-impacting change (a `CHANGELOG.md` entry under harness, grading, dataset or adapter); **PATCH** for fixes that cannot move scores.
 - `CHANGELOG.md` keeps an `Unreleased` section; the release branch renames it to the version and date.
 - Lawyer reviews of a task go in a `feature/` pull request like any other change.

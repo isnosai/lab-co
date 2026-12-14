@@ -15,4 +15,4 @@ compat:         ## lab-core accepts every task (needs: uv sync --extra run)
 run:            ## make run TASK=<area>/<task>/<scenario> MODEL=<model>
 	LAB_ROOT=$(CURDIR) uv run python -m lab_core.harness.run --model $(MODEL) --task $(TASK)
 eval:           ## make eval TASK=... RUN=<run-id>
-	LAB_ROOT=$(CURDIR) uv run python -m lab_core.evaluation.run_eval --run-id $(RUN) --task $(TASK)
+	LAB_ROOT=$(CURDIR) uv run python -m labco.grade --run-id $(RUN) --task $(TASK)

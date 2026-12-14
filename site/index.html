@@ -281,6 +281,7 @@ r.setAttribute('data-lang',l);r.lang=l==='en'?'en':'es-CO';r.className+=' js';})
 
 .detalle { font: 400 var(--texto-xs)/1.45 var(--font-texto); color: var(--color-texto-suave); }
 .detalle .cifra { font-size: .95em; }
+.tarjeta .detalle { margin-top: var(--espacio-3); }
 .hallazgos .detalle { display: block; margin-top: var(--espacio-3); }
 .flujo .detalle { display: block; margin-top: var(--espacio-4); }
 .intervalos .quien .detalle { display: block; margin-top: 2px; }
@@ -400,12 +401,14 @@ r.setAttribute('data-lang',l);r.lang=l==='en'?'en':'es-CO';r.className+=' js';})
       <div class="tarjeta">
         <h3><span class="es">Por qué Colombia</span><span class="en">Why Colombia</span></h3>
         <span class="grande">41</span>
-        <p class="pequeno"><span class="es">benchmarks de lenguaje jurídico cubrió una revisión sistemática reciente. América Latina solo aparecía con datos de Brasil, en portugués.</span><span class="en">legal language benchmarks were covered by a recent systematic review. Latin America appeared only through Brazilian, Portuguese-language data.</span></p>
+        <p class="pequeno"><span class="es">estudios sobre IA que responde preguntas jurídicas (<span class="cifra">2018–2026</span>) revisó un análisis sistemático presentado en ICML <span class="cifra">2026</span>. Los <span class="cifra">6</span> de América Latina eran de Brasil, en portugués.</span><span class="en">studies on AI that answers legal questions (<span class="cifra">2018–2026</span>) were reviewed in a systematic analysis presented at ICML <span class="cifra">2026</span>. The <span class="cifra">6</span> from Latin America were all Brazilian, in Portuguese.</span></p>
+        <p class="detalle"><a href="https://proceedings.mlr.press/v356/manrique26a.html"><span class="es">Fuente: Manrique, Castellanos y Gutiérrez</span><span class="en">Source: Manrique, Castellanos and Gutiérrez</span></a></p>
       </div>
       <div class="tarjeta">
         <h3><span class="es">Lo que ya existe</span><span class="en">What already exists</span></h3>
         <span class="grande"><span class="es">1.042</span><span class="en">1,042</span></span>
         <p class="pequeno"><span class="es">preguntas tiene el benchmark de conocimiento jurídico colombiano de la Universidad de los Andes, validado por expertos, sin documentos ni herramientas.</span><span class="en">questions make up Universidad de los Andes’ expert-validated Colombian legal knowledge benchmark, with no documents and no tools.</span></p>
+        <p class="detalle"><a href="https://arxiv.org/abs/2610.03639"><span class="es">Fuente: Manrique y otros, Universidad de los Andes</span><span class="en">Source: Manrique et al., Universidad de los Andes</span></a></p>
       </div>
       <div class="tarjeta">
         <h3><span class="es">Lo que mide LAB-CO</span><span class="en">What LAB-CO measures</span></h3>
@@ -793,7 +796,7 @@ r.setAttribute('data-lang',l);r.lang=l==='en'?'en':'es-CO';r.className+=' js';})
       <li class="titulos" aria-hidden="true"><span class="quien"><span class="es">Quién</span><span class="en">Who</span></span><span class="gana"><span class="es">Qué ganas</span><span class="en">What you get</span></span><span class="empieza"><span class="es">Por dónde empezar</span><span class="en">Where to start</span></span></li>
       <li><span class="quien"><span class="es">Socios y firmas de abogados</span><span class="en">Partners and law firms</span></span>
         <p class="gana"><span class="es">Saber, con evidencia, en qué tareas puedes apoyarte en la IA y en cuáles no, antes de pagar una licencia.</span><span class="en">Know, with evidence, which tasks you can lean on AI for and which you can’t, before you pay for a license.</span></p>
-        <p class="empieza"><span class="es">Lee los resultados y escríbenos si quieres medir la herramienta que estás evaluando.</span><span class="en">Read the results, and write to us if you want to measure the tool you are evaluating.</span></p></li>
+        <p class="empieza"><span class="es">Lee <a href="#fallas">dónde fallan los modelos</a> y comparte esta página con quien decide la compra.</span><span class="en">Read <a href="#fallas">where the models fail</a> and share this page with whoever makes the purchase decision.</span></p></li>
       <li><span class="quien"><span class="es">Departamentos legales</span><span class="en">In-house legal teams</span></span>
         <p class="gana"><span class="es">Una vara común, con casos colombianos y en español, para comparar proveedores.</span><span class="en">A common yardstick, with Colombian cases in Spanish, to compare vendors.</span></p>
         <p class="empieza"><span class="es">Pídele a tu proveedor sus resultados en LAB-CO.</span><span class="en">Ask your vendor for its LAB-CO results.</span></p></li>

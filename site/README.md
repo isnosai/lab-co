@@ -10,7 +10,7 @@ Static HTML and CSS, no build step, bilingual on one URL (`?lang=en`; Spanish by
 |---|---|
 | `index.html` | The page. Copy is in paired `<span class="es">` / `<span class="en">` |
 | `charts.py` | Fills the data charts in `index.html` from the repository's own data (stdlib only) |
-| `labco-open-graph_1200x630.png` | Share image for WhatsApp, LinkedIn, Slack, email |
+| `labco-open-graph-v2_1200x630.png` | Share image for WhatsApp, LinkedIn, Slack, email |
 | `isnos-ai_tokens.css`, `isnos-ai_componentes.css`, `fuentes/`, `isnos*.svg`, favicons | Copied unchanged from the isnosai.com repo (`web/`). Do not edit here: change them there and copy again |
 
 ## Numbers

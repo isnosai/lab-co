@@ -31,17 +31,17 @@ MODELS = [  # display order, label, vendor
 ]
 
 CATEGORIES = {  # metadata category -> (ES, EN)
-    "norma": ("Norma: citar la regla legal exacta", "Rule: cite the exact legal rule"),
+    "norma": ("Norma: saber qué dice la ley y citarla bien", "Law: know what the law says and cite it right"),
     "analisis": ("Análisis: llegar a la conclusión correcta", "Analysis: reach the right conclusion"),
     "recomendacion": ("Recomendación: decir qué hacer", "Recommendation: say what to do"),
     "formato": ("Formato: entregar lo que se pidió", "Format: deliver what was asked"),
     "calculo": ("Cálculo: hacer bien las cuentas", "Calculation: get the numbers right"),
-    "hecho": ("Hecho: encontrar el dato en el expediente", "Fact: find it in the file"),
+    "hecho": ("Hecho: encontrar el dato en los documentos", "Fact: find it in the documents"),
     "plazo": ("Plazo: la fecha o el término correcto", "Deadline: the right date or term"),
     "no_alucinacion": ("No inventar: no exigir lo que la ley no exige", "No hallucination: don't invent requirements"),
 }
 
-# docs/taxonomia.md, v1.0 targets. (slug, ES, EN, target, colombia_only)
+# docs/taxonomia.md, v1.0 targets. (slug, ES, EN, target, not_in_harvey)
 AREAS = [
     ("corporate-ma", "Societario y M&A", "Corporate and M&A", 16, False),
     ("employment-labor", "Laboral", "Employment and labor", 16, False),
@@ -50,11 +50,11 @@ AREAS = [
     ("data-privacy-cybersecurity", "Protección de datos", "Data privacy", 10, False),
     ("public-procurement", "Contratación estatal", "Public procurement", 10, True),
     ("corporate-governance", "Gobierno corporativo", "Corporate governance", 8, False),
-    ("antitrust-competition", "Competencia", "Antitrust", 8, False),
-    ("banking-finance", "Financiero", "Banking and finance", 8, False),
+    ("antitrust-competition", "Libre competencia", "Antitrust", 8, False),
+    ("banking-finance", "Bancario y financiero", "Banking and finance", 8, False),
     ("bankruptcy-restructuring", "Insolvencia", "Insolvency", 8, False),
     ("real-estate", "Inmobiliario", "Real estate", 8, False),
-    ("constitutional-tutela", "Tutela", "Constitutional (tutela)", 8, True),
+    ("constitutional-tutela", "Constitucional (tutela)", "Constitutional (tutela)", 8, True),
     ("arbitration-international-dispute-resolution", "Arbitraje", "Arbitration", 6, False),
     ("energy-natural-resources", "Minero-energético", "Energy and mining", 6, False),
     ("intellectual-property", "Propiedad intelectual", "Intellectual property", 6, False),
@@ -90,9 +90,11 @@ def runs_block(summary: dict, task: str) -> str:
         out.append('<div class="modelo">')
         out.append(f'<p class="modelo-nombre">{label} <span class="detalle">{vendor}</span></p>')
         if not c:
+            cut = sum(1 for x in summary["incomplete"] if x["model"] == mid and x["task"] == task)
+            assert cut, (mid, task)
             out.append('<p class="sin-correr nota">' + bi(
-                "No corrió: se acabó el crédito prepago del proyecto.",
-                "Not run: the project's prepaid credit ran out.") + "</p></div>")
+                f"Sin resultados: sus {cut} intentos se cortaron cuando se acabó el saldo de la cuenta.",
+                f"No results: its {cut} attempts stopped when the account ran out of funds.") + "</p></div>")
             continue
         n = c["n_criteria"]
         out.append('<ol class="corridas">')
@@ -101,7 +103,7 @@ def runs_block(summary: dict, task: str) -> str:
                        else f'<span class="veredicto">{bi("No aprueba", "Fails")}</span>')
             out.append(
                 f'<li><span class="n cifra" aria-hidden="true">{i}</span>'
-                f'<span class="sr">{bi(f"Intento {i}:", f"Run {i}:")}</span>'
+                f'<span class="sr">{bi(f"Intento {i}:", f"Attempt {i}:")}</span>'
                 f'<span class="cuadros" style="--n:{n}" aria-hidden="true">{squares(n, k)}</span>'
                 f'<span class="pts cifra">{k}/{n}</span>{verdict}</li>')
         out.append("</ol></div>")
@@ -152,18 +154,20 @@ def areas_block() -> str:
     out = ['<ul class="areas">']
     for slug, es, en, target, co in AREAS:
         have = 1 if slug in pilot else 0
-        tag = (' <span class="solo-co">' + bi("solo Colombia", "Colombia only") + "</span>") if co else ""
+        tag = (' <span class="solo-co">' + bi("solo en LAB-CO", "LAB-CO only") + "</span>") if co else ""
         out.append(
             f'<li><span class="area">{bi(es, en)}{tag}</span>'
             f'<span class="cuadros" aria-hidden="true">{squares(target, have)}</span>'
-            f'<span class="cifra meta">{have}/{target}</span></li>')
+            # The target counts validated private cases (docs/taxonomia.md), so the draft pilot
+            # case is drawn as a square but never counted toward it.
+            f'<span class="cifra meta">{target}</span></li>')
     out.append("</ul>")
     assert sum(a[3] for a in AREAS) == 152
     return "\n".join(out)
 
 
 def allornothing_block(summary: dict) -> str:
-    # A real pilot run with exactly one failed criterion: GPT-5.5 on M&A, 42 of 43.
+    # Two GPT-5.5 M&A attempts scored 42 of 43; both missed only C-015.
     c = cells(summary)[("gpt-5.5", MA)]
     n = c["n_criteria"]
     k = max(x for x in c["criteria_passed"] if x < n)

@@ -22,7 +22,7 @@ Read before substantive work: `README.md`, `docs/methodology.md`, `docs/improvin
 ## Agent-engineering rules
 
 - Isnos AI's own agent skills live in the agent, **never** in `lab_core/harness/skills/` (every compared model would get them).
-- Custom harnesses must not let the agent read `task.json` or `metadata.co.json`; write outputs into lab-core's results layout (`results/<task>/<config>/<timestamp>/output/` + `metrics.json` with token usage) and grade with `lab_core.evaluation.run_eval`.
+- Custom harnesses must not let the agent read `task.json` or `metadata.co.json`; write outputs into lab-core's results layout (`results/<task>/<config>/<timestamp>/output/` + `metrics.json` with token usage) and grade with `python -m labco.grade` (lab-core's `run_eval` plus a documented judge patch; see `labco/grade.py`).
 - No "teaching to the rubric": skills may contain general Colombian law, never task-specific facts.
 - When a run's good deliverable fails a criterion, the criterion is wrong: propose a fix with reasoning to the user; never apply rubric changes silently.
 
@@ -58,4 +58,5 @@ CI (`.github/workflows/ci.yml`, ubuntu-24.04): build `--check`, validate, strict
 - 11 criteria await lawyer confirmation — M&A: C-007, C-019, C-025, C-029, C-033, C-035; Labor: C-012, C-015, C-016, C-017, C-020 (each has a `note` in `metadata.co.json`).
 - M&A source S-04 (SIC Resolución 15 de 2026, 2026 thresholds of 7.074.307,43 UVB) points to a private compiler (normograma.com); find the official sic.gov.co or Diario Oficial URL.
 - Labor source S-01 (CST on funcionpublica `i=33104`): verify per-article anchors.
-- No agent has been run on the tasks yet; no lawyer has reviewed them.
+- Pilot run 2026-12-13 (`docs/pilots/2026-12-13`): Opus 5.5 and GPT-5.5 4 runs per task, Gemini 4 Neon 3 runs on M&A only; graded by Sonnet 4.6 alone. Pending: GPT-5.5 as second judge for Opus, Gemini labor runs. No lawyer has reviewed the tasks.
+- Rubric problems found in the pilot, proposed for lawyer review and **not** changed: Labor C-013 (PASA asks for election date and arts. 405/406, FALLA only for not identifying the fuero); M&A C-043 (requires a severity rating the partner's email never asks for).

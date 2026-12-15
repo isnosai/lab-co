@@ -144,6 +144,9 @@ a:hover { text-decoration-color: currentColor; }
 .boton.boton-borde { --b-fondo: transparent; --b-hover: transparent; --b-texto: var(--color-titular); box-shadow: inset 0 0 0 1px var(--color-linea-fuerte); }
 .boton.boton-borde:hover { box-shadow: inset 0 0 0 1px var(--color-titular); }
 .oscuro .boton.boton-borde { --b-fondo: transparent; --b-hover: transparent; --b-texto: var(--isnos-niebla); }
+/* En la barra, el principal cede y va con borde mientras otro principal está a la vista (portada y portafolio) */
+.cabecera .boton.boton-borde { --b-texto: var(--isnos-niebla); box-shadow: inset 0 0 0 1px var(--isnos-linea-oscuro-fuerte); }
+.cabecera .boton.boton-borde:hover { box-shadow: inset 0 0 0 1px var(--isnos-niebla); }
 /* Terciario: texto con flecha */
 .boton-texto { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: var(--color-titular); font-weight: var(--peso-fuerte); text-decoration: underline; text-decoration-color: transparent; }
 .boton-texto:hover { text-decoration-color: currentColor; }
@@ -163,23 +166,12 @@ a:hover { text-decoration-color: currentColor; }
 .marco > img { width: 100%; }
 
 /* 10. Encabezado ------------------------------------------------------------------------------ */
-:root { --barra: 64px; --fila: 44px; --cab: var(--barra); }
-/* Una página que todavía usa la fila de secciones (abajo) mide la barra más la fila bajo 1180 px */
-@media (max-width: 1179px) { :root:has(.cabecera .secciones) { --cab: calc(var(--barra) + 1px + var(--fila)); } }
+:root { --barra: 64px; --cab: var(--barra); }
 .cabecera { position: sticky; top: 0; z-index: 10; background: var(--isnos-petroleo); border-bottom: var(--filete) solid var(--isnos-linea-oscuro); color: var(--isnos-niebla); }
 .cabecera > .envoltura { display: flex; align-items: center; justify-content: space-between; gap: var(--espacio-4); height: var(--barra); }
 /* Wordmark "isnos" (sin "ai" desde el 23 nov 2026): nunca menos de 27 px de alto, que a esa altura son 86 px de ancho */
 .cabecera .marca { display: block; flex: none; }
 .cabecera .marca img { height: 27px; width: auto; }
-/* Desde el 2 dic 2026 el lema va solo en el pie. El estilo del lema y la fila de secciones quedan para la versión publicada de
-   /privacidad/, que se sube aparte; se borran cuando esa página se vuelva a publicar con la cabecera nueva. */
-/* El lema junto al wordmark, tras un filete: Figtree 14 px suave, como "de isnos" en las apps (manual §11). Va donde cabe sin tocar el menú
-   (desde 1240 px, con el botón corto); en móvil y entre 1180 y 1239 px queda solo en el pie. aria-hidden: el del pie es el que se lee.
-   Alineación, medida con el wordmark de 30 px centrado en la barra de 64 px: las letras de "isnos" van de 25,6 px (altura x) a 44,7 px
-   (línea base). El lema baja 8,5 px para apoyarse en esa misma línea base, y el filete cubre la altura de las letras, no la caja del texto. */
-.cabecera-lema { display: none; position: relative; top: 8.5px; margin-right: auto; padding-left: var(--espacio-4); font: 400 .875rem/1.25 var(--font-texto); color: var(--isnos-petroleo-suave); white-space: nowrap; }
-.cabecera-lema::before { content: ""; position: absolute; left: 0; top: -6.1px; height: 19.1px; border-left: var(--filete) solid var(--isnos-linea-oscuro); }
-@media (min-width: 760px) and (max-width: 1179px), (min-width: 1240px) { .cabecera-lema { display: block; } }
 @media (min-width: 560px) { .cabecera .marca img { height: 30px; } }
 .cabecera .principal { display: flex; align-items: center; gap: 10px; font-size: var(--texto-sm); }
 @media (min-width: 560px) { .cabecera .principal { gap: 24px; } }
@@ -188,19 +180,7 @@ a:hover { text-decoration-color: currentColor; }
 .cabecera .principal a.enlace:hover { color: var(--isnos-niebla); }
 .cabecera .principal a.enlace.activo, .cabecera .principal a.enlace[aria-current=page] { color: var(--isnos-niebla); border-bottom-color: var(--isnos-niebla); }
 .cabecera .boton { min-height: 40px; padding: 0 16px; font-size: var(--texto-sm); }
-.cabecera .largo { display: none; }
-@media (min-width: 560px) { .cabecera .largo { display: inline; } .cabecera .corto { display: none; } }
-/* Desde 1240 px el lema cabe junto al wordmark si el botón usa su texto corto ("Hablemos") y el menú se junta un poco */
-@media (min-width: 1240px) { .cabecera .principal { gap: 20px; } .cabecera .largo { display: none; } .cabecera .corto { display: inline; } }
-/* Fila de secciones (la navegación anterior en móvil y tableta): ver la nota del lema, arriba. */
-.secciones { border-top: var(--filete) solid var(--isnos-linea-oscuro); }
-.secciones .envoltura { display: flex; gap: 2px; height: var(--fila); padding-left: calc(var(--margen) - 10px); padding-right: calc(var(--margen) - 10px); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
-.secciones .envoltura::-webkit-scrollbar { display: none; }
-.secciones a { flex: none; display: inline-flex; align-items: center; height: var(--fila); min-width: 44px; padding: 0 10px; border-bottom: 2px solid transparent; color: var(--isnos-petroleo-suave); font-size: var(--texto-sm); font-weight: var(--peso-medio); text-decoration: none; white-space: nowrap; transition: color var(--duracion-ui), border-color var(--duracion-ui); }
-.secciones a:hover { color: var(--isnos-niebla); }
-.secciones a.activo, .secciones a[aria-current=page] { color: var(--isnos-niebla); border-bottom-color: var(--isnos-niebla); }
-.secciones a:focus-visible { outline-offset: -4px; }
-@media (min-width: 1180px) { .secciones { display: none; } }
+@media (min-width: 1240px) { .cabecera .principal { gap: 20px; } }
 /* Selector de idioma: códigos cortos en mono */
 .idioma { display: none; padding: 2px; border: var(--filete) solid var(--isnos-linea-oscuro); border-radius: var(--radio-sm); font: var(--peso-medio) .75rem/1 var(--font-datos); }
 .js .idioma { display: inline-flex; }

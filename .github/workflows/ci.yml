@@ -25,6 +25,8 @@ jobs:
         run: uv run python scripts/strict_validated.py
       - name: Tests
         run: uv run pytest -q
+      - name: Site charts match the pilot data
+        run: python3 site/charts.py --check
 
   lab-core-compat:
     # The compatibility contract: Harvey's own lab-core accepts every task.
